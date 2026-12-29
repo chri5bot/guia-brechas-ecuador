@@ -70,6 +70,16 @@ nav a[aria-current="page"] {
   white-space: pre-wrap;
 }
 
+/* One click selects the whole prompt, ready to copy. */
+.prompt {
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+summary {
+  padding: 0.25rem 0;
+}
+
 .sources {
   margin: 0;
   padding: 0;

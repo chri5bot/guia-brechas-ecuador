@@ -1,0 +1,21 @@
+---
+import type { Letter } from "../content/letters";
+import { letterPrompt } from "../content/prompts";
+import SourceList from "./SourceList.astro";
+
+interface Props {
+  letter: Letter;
+}
+
+const { letter } = Astro.props;
+---
+
+<h3>Llenar con tu asistente de IA</h3>
+<div class="claim" data-claim>
+  <details>
+    <summary>Ver el prompt</summary>
+    <pre class="letter prompt" data-statement data-prompt={letter.slug}>{letterPrompt(letter)}</pre>
+  </details>
+  <p><a href={`/cartas/prompts/${letter.slug}.txt`} download>Descargar el prompt como texto</a></p>
+  <SourceList sources={letter.sources} />
+</div>

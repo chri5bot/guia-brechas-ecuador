@@ -24,6 +24,7 @@ const FIXED_NOTICES = new Set([
   "Última revisión: 28 de diciembre de 2026.",
   "Saltar al contenido",
   "Los textos y las plantillas de esta guía tienen licencia CC BY 4.0.",
+  "Cada carta trae un prompt: cópialo, o descárgalo, y pégalo en el asistente de IA que uses para completar los espacios. Ese asistente es un servicio de terceros: no le des tu nombre, número de cédula o pasaporte, teléfono, dirección ni correo, y no le subas documentos; complétalos tú después. Lee todo el resultado antes de enviarlo o usarlo.",
 ]);
 
 const HEADINGS = new Set(["h1", "h2", "h3", "h4", "h5", "h6"]);
@@ -144,11 +145,19 @@ function isAttributed(sentence: string): boolean {
 // Each sentence about the findings must say when and who reported them,
 // and the statement must name the institution.
 // Letter templates are exempt: they are the reader's own request, not a finding.
+// A prompt is judged around the letter it embeds.
+const EMBEDDED_LETTER = /=== INICIO DEL TEXTO ===[\s\S]*?=== FIN DEL TEXTO ===/;
+
+const withoutEmbeddedLetter = (node: Element) =>
+  attribute(node, "data-prompt") === undefined
+    ? textOf(node)
+    : textOf(node).replace(EMBEDDED_LETTER, "");
+
 export const attributedFindings: Check = (files) =>
   pages(files).flatMap((file) =>
     statementsOf(file.content)
       .filter((node) => attribute(node, "data-letter") === undefined)
-      .map((node) => normalize(textOf(node)))
+      .map((node) => normalize(withoutEmbeddedLetter(node)))
       .filter((text) => FINDING.test(text))
       .filter(
         (text) =>

@@ -43,6 +43,8 @@ const constitution = source(
 export interface Letter {
   slug: string;
   title: string;
+  /** The text is a draft for an online form, not a letter to send. */
+  formDraft?: true;
   /** Explanations shown above the letter. */
   notes: Claim[];
   paragraphs: string[];
@@ -51,7 +53,7 @@ export interface Letter {
 
 export const sending: Claim[] = [
   {
-    text: "Estas indicaciones valen para las cartas 1 y 2, que van a la organización. Completa los espacios entre corchetes en tu computadora o en papel, sin conexión a este sitio. Usa el canal que la organización haya puesto para ejercer tus derechos; si no encuentras ninguno, entrega la carta por escrito en su dirección oficial y pide una copia con sello y fecha de recepción. No subas la carta a ninguna otra página. El reclamo ante la SPDP no se envía así: se presenta en su formulario digital.",
+    text: "Estas indicaciones valen para las cartas 1 y 2, que van a la organización. Completa los espacios entre corchetes en tu computadora o en papel, sin conexión a este sitio. Usa el canal que la organización haya puesto para ejercer tus derechos; si no encuentras ninguno, entrega la carta por escrito en su dirección oficial y pide una copia con sello y fecha de recepción. No subas la carta con tus datos a ninguna otra página. El reclamo ante la SPDP no se envía así: se presenta en su formulario digital.",
     sources: [lopdp, regulation, spdpAmendment],
   },
   {
@@ -162,6 +164,7 @@ export const letters: Letter[] = [
   {
     slug: "reclamo-spdp",
     title: "Borrador para tu solicitud ante la SPDP",
+    formDraft: true,
     notes: [
       {
         text: "Este reclamo (la SPDP lo llama «solicitud») sirve si la organización no te contestó a tiempo, se negó, o su respuesta vulnera tus derechos. Primero tienes que haber hecho tu requerimiento a la organización: el formulario de la SPDP no te deja continuar sin ese paso.",
@@ -229,6 +232,7 @@ export const letters: Letter[] = [
 export const letterBody = ({ paragraphs }: Letter) => paragraphs.join("\n\n");
 
 const readable = new Intl.DateTimeFormat("es-EC", { dateStyle: "long", timeZone: "UTC" });
+export const readDate = (iso: string) => readable.format(new Date(iso));
 
 export function letterFile(letter: Letter): string {
   const footer = [
@@ -236,8 +240,7 @@ export function letterFile(letter: Letter): string {
     "Esta plantilla es información general, no asesoría legal, y no la ha revisado un abogado. Adáptala a tu caso y comprueba la fuente oficial antes de usarla.",
     "Licencia: CC BY 4.0.",
     ...letter.sources.map(
-      ({ label, href, read }) =>
-        `Fuente: ${label}. Leído el ${readable.format(new Date(read))}.\n${href}`,
+      ({ label, href, read }) => `Fuente: ${label}. Leído el ${readDate(read)}.\n${href}`,
     ),
   ];
   return `${letterBody(letter)}\n\n${footer.join("\n")}\n`;

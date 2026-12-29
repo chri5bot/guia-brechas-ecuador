@@ -2,6 +2,7 @@
 import ClaimBlock from "../components/ClaimBlock.astro";
 import ExternalLink from "../components/ExternalLink.astro";
 import LetterBlock from "../components/LetterBlock.astro";
+import PromptBlock from "../components/PromptBlock.astro";
 import { letters, sending } from "../content/letters";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
@@ -21,6 +22,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Antes de enviar las cartas 1 y 2</h2>
     {sending.map((claim) => <ClaimBlock {...claim} />)}
   </section>
+  <section>
+    <h2>Llenar las cartas con tu asistente de IA</h2>
+    <p>
+      Cada carta trae un prompt: cópialo, o descárgalo, y pégalo en el asistente de IA que uses para
+      completar los espacios. Ese asistente es un servicio de terceros: no le des tu nombre, número
+      de cédula o pasaporte, teléfono, dirección ni correo, y no le subas documentos; complétalos tú
+      después. Lee todo el resultado antes de enviarlo o usarlo.
+    </p>
+  </section>
   {letters.map((letter) => (
     <section>
       <h2>{letter.title}</h2>
@@ -28,6 +38,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <ClaimBlock {...claim} />
       ))}
       <LetterBlock letter={letter} />
+      <PromptBlock letter={letter} />
     </section>
   ))}
 </BaseLayout>

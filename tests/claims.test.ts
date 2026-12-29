@@ -146,6 +146,22 @@ describe("attributed findings", () => {
     expect(attributedFindings(page(letter))).toEqual([]);
   });
 
+  test("exempts prompts, which embed the reader's own letter", () => {
+    const prompt = `<div data-claim><pre data-statement data-prompt="a">
+=== INICIO DEL TEXTO ===
+sistemas vulnerados
+=== FIN DEL TEXTO ===</pre></div>`;
+    expect(attributedFindings(page(prompt))).toEqual([]);
+  });
+
+  test("still judges what a prompt says around the letter", () => {
+    const prompt = `<div data-claim><pre data-statement data-prompt="a">Los datos no han sido vulnerados.
+=== INICIO DEL TEXTO ===
+sistemas vulnerados
+=== FIN DEL TEXTO ===</pre></div>`;
+    expect(attributedFindings(page(prompt))).not.toEqual([]);
+  });
+
   test("allows an attributed and dated finding", () => {
     const text = "El 28 de diciembre el Registro Civil informó que no han sido vulnerados.";
     expect(attributedFindings(page(claim(source(link + date), text)))).toEqual([]);

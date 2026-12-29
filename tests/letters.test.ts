@@ -80,6 +80,12 @@ test.each(["acceso-a-mis-datos", "aviso-de-vulneracion"])("letter %s is signed",
   expect(letterBlock(slug).text).toContain("[FIRMA]");
 });
 
+test("the upload warning is about the letter with the reader's data", () => {
+  const page = built("cartas/index.html");
+  expect(page).toContain("No subas la carta con tus datos a ninguna otra página.");
+  expect(page).not.toContain("No subas la carta a ninguna otra página.");
+});
+
 test("the SPDP draft is not a letter to sign and send", () => {
   const { text } = letterBlock("reclamo-spdp");
   expect(text).toStartWith(

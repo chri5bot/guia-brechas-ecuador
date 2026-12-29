@@ -59,3 +59,8 @@ test("letter download links are padded to at least 24px and stay inline", () => 
   expect(declarations("a[download]")).toMatch(/padding:\s*\.25rem 0/);
   expect(declarations("a[download]")).not.toMatch(/display\s*:/);
 });
+
+test("a prompt is selected whole with one click, also in Safari", () => {
+  expect(declarations(".prompt")).toContain("-webkit-user-select:all");
+  expect(declarations(".prompt")).toMatch(/(?<!-)user-select:\s*all/);
+});
