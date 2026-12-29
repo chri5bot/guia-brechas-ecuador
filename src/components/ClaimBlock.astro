@@ -1,0 +1,13 @@
+---
+import type { Claim } from "../content/claims";
+import SourceList from "./SourceList.astro";
+
+type Props = Claim;
+
+const { text, sources } = Astro.props;
+---
+
+<div class="claim" data-claim>
+  <p data-statement>{text}</p>
+  <SourceList sources={sources} />
+</div>

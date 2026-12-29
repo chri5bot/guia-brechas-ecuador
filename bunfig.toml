@@ -1,0 +1,9 @@
+# Bun covers JS, TS, JSON, Markdown and HTML. Biome owns .astro and CSS.
+# The site needs no environment variables, so Bun never loads .env files.
+env = false
+
+[fmt]
+printWidth = 100
+ignorePatterns = ["**/*.astro", "**/*.css", ".atl/", ".claude/", "dist/", ".astro/"]
+
+[lint]

@@ -1,0 +1,37 @@
+{
+  "name": "guia-brechas-ec",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "format": "bun fmt && biome check --write --linter-enabled=false",
+    "format:check": "bun fmt --check && biome format",
+    "lint": "bun lint --deny-warnings && biome lint --error-on-warnings",
+    "types": "bun check && ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "test": "bun test",
+    "verify": "bun run format:check && bun run lint && bun run types && bun run build && bun run test"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.12",
+    "@types/bun": "1.5.0",
+    "parse5": "8.1.1",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
+  },
+  "merge-gate": {
+    "e2e": false
+  }
+}

@@ -1,0 +1,19 @@
+---
+import type { Section } from "../content/claims";
+import ClaimBlock from "./ClaimBlock.astro";
+
+interface Props {
+  sections: Section[];
+}
+
+const { sections } = Astro.props;
+---
+
+{sections.map(({ title, claims }) => (
+  <section>
+    <h2>{title}</h2>
+    {claims.map((claim) => (
+      <ClaimBlock {...claim} />
+    ))}
+  </section>
+))}

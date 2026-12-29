@@ -1,0 +1,55 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const pages = [
+  { href: "/", label: "Inicio" },
+  { href: "/que-hacer-hoy/", label: "Qué hacer hoy" },
+  { href: "/cartas/", label: "Cartas" },
+  { href: "/enlaces-oficiales/", label: "Enlaces oficiales" },
+];
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const csp = [
+  "default-src 'none'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self'",
+  "form-action 'none'",
+  "base-uri 'none'",
+].join("; ");
+---
+
+<!doctype html>
+<html lang="es-EC">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="content-security-policy" content={csp}>
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={description}>
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <nav aria-label="Páginas">
+      {pages.map(({ href, label }) => (
+        <a href={href} aria-current={href === path ? "page" : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <main id="contenido">
+      <slot />
+      <p>
+        Esta guía es información general, no asesoría legal, y no la ha revisado un abogado. Las
+        leyes y los trámites cambian: comprueba la fuente oficial antes de actuar.
+      </p>
+      <p>Este no es un sitio del gobierno.</p>
+    </main>
+  </body>
+</html>

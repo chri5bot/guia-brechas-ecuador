@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": { "includes": ["src/**/*.astro", "src/**/*.css"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "html": { "experimentalFullSupportEnabled": true, "formatter": { "enabled": true } },
+  "assist": { "enabled": false }
+}

@@ -1,0 +1,16 @@
+---
+import { type Letter, letterBody } from "../content/letters";
+import SourceList from "./SourceList.astro";
+
+interface Props {
+  letter: Letter;
+}
+
+const { letter } = Astro.props;
+---
+
+<div class="claim" data-claim>
+  <pre class="letter" data-statement data-letter={letter.slug}>{letterBody(letter)}</pre>
+  <p><a href={`/cartas/${letter.slug}.txt`} download>Descargar como texto</a></p>
+  <SourceList sources={letter.sources} />
+</div>

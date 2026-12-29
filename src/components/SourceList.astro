@@ -1,0 +1,18 @@
+---
+import type { Claim } from "../content/claims";
+import ExternalLink from "./ExternalLink.astro";
+
+type Props = Pick<Claim, "sources">;
+
+const { sources } = Astro.props;
+const readable = new Intl.DateTimeFormat("es-EC", { dateStyle: "long", timeZone: "UTC" });
+---
+
+<ul class="sources">
+  {sources.map(({ label, href, read }) => (
+    <li data-source>
+      Fuente: <ExternalLink href={href}>{label}</ExternalLink>. Leído el{" "}
+      <time datetime={read}>{readable.format(new Date(read))}</time>.
+    </li>
+  ))}
+</ul>

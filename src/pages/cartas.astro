@@ -1,0 +1,33 @@
+---
+import ClaimBlock from "../components/ClaimBlock.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import LetterBlock from "../components/LetterBlock.astro";
+import { letters, sending } from "../content/letters";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Cartas | Guía de brechas de datos en Ecuador"
+  description="Plantillas para pedir tus datos, preguntar por una vulneración y reclamar ante la SPDP."
+>
+  <h1>Cartas</h1>
+  <p>Última revisión: <time datetime="2026-12-28">28 de diciembre de 2026</time>.</p>
+  <p>
+    Los textos y las plantillas de esta guía tienen licencia{" "}
+    <ExternalLink href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</ExternalLink
+    >.
+  </p>
+  <section>
+    <h2>Antes de enviar las cartas 1 y 2</h2>
+    {sending.map((claim) => <ClaimBlock {...claim} />)}
+  </section>
+  {letters.map((letter) => (
+    <section>
+      <h2>{letter.title}</h2>
+      {letter.notes.map((claim) => (
+        <ClaimBlock {...claim} />
+      ))}
+      <LetterBlock letter={letter} />
+    </section>
+  ))}
+</BaseLayout>

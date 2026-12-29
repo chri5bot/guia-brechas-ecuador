@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light;
+  --text: #1a1a1a;
+  --background: #ffffff;
+  --link: #0b4f9c;
+  --focus: #9a3d00;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+  font-family: system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--link);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 0;
+}
+
+nav a {
+  padding: 0.5rem 0;
+}
+
+nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.claim {
+  margin: 1rem 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--link);
+}
+
+.claim p {
+  margin: 0 0 0.25rem;
+}
+
+.letter {
+  margin: 0 0 0.25rem;
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+.sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.sources li {
+  padding: 0.125rem 0;
+}
+
+.sources a {
+  padding: 0.25rem 0;
+}
+
+a[download] {
+  padding: 0.25rem 0;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -100vw;
+}
+
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  padding: 0.5rem;
+  background: var(--background);
+}
+
+@media print {
+  :root {
+    --text: #000000;
+    --link: #000000;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .skip,
+  nav {
+    display: none;
+  }
+
+  a[href^="https://"]::after {
+    content: " (" attr(href) ")";
+  }
+}

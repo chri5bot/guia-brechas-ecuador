@@ -1,0 +1,14 @@
+---
+import Sections from "../components/Sections.astro";
+import { today } from "../content/claims";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Qué hacer hoy | Guía de brechas de datos en Ecuador"
+  description="Pasos prácticos según el tipo de dato, con sus fuentes."
+>
+  <h1>Qué hacer hoy</h1>
+  <p>Última revisión: <time datetime="2026-12-28">28 de diciembre de 2026</time>.</p>
+  <Sections sections={today} />
+</BaseLayout>
