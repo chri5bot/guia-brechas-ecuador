@@ -22,6 +22,8 @@ const FIXED_NOTICES = new Set([
   ...PAGE_NOTICES,
   "Esta guía no te pide datos personales y no comprueba si tu información fue expuesta.",
   "Última revisión: 28 de diciembre de 2026.",
+  "Última revisión: 31 de diciembre de 2026.",
+  "Cada novedad indica su fuente, la fecha en que se leyó y si la entidad la confirmó.",
   "Saltar al contenido",
   "Los textos y las plantillas de esta guía tienen licencia CC BY 4.0.",
   "Cada carta trae un prompt: cópialo, o descárgalo, y pégalo en el asistente de IA que uses para completar los espacios. Ese asistente es un servicio de terceros: no le des tu nombre, número de cédula o pasaporte, teléfono, dirección ni correo, y no le subas documentos; complétalos tú después. Lee todo el resultado antes de enviarlo o usarlo.",

@@ -1,0 +1,28 @@
+---
+import { type FeedEntry, feedClaimSources } from "../content/feed";
+import ExternalLink from "./ExternalLink.astro";
+import SourceList from "./SourceList.astro";
+
+type Props = FeedEntry;
+
+const { date, title, summary, status, action, actionLinks = [] } = Astro.props;
+const readable = new Intl.DateTimeFormat("es-EC", { dateStyle: "long", timeZone: "UTC" });
+---
+
+<article class="claim" data-claim data-feed>
+  <h2>{title}</h2>
+  <p>Fecha: <time datetime={date}>{readable.format(new Date(`${date}T00:00:00Z`))}</time>.</p>
+  <p data-statement>{summary}</p>
+  <p>Estado: {status}.</p>
+  <p data-action>
+    Qué hacer: {action}
+    {actionLinks.map((link, index) => (
+      <>
+        {index === 0 ? " " : " o "}
+        <ExternalLink href={link.href}>{link.label}</ExternalLink>
+        {index === actionLinks.length - 1 ? "." : ""}
+      </>
+    ))}
+  </p>
+  <SourceList sources={feedClaimSources(Astro.props)} />
+</article>
