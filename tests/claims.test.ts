@@ -42,7 +42,12 @@ test.each(builtSite)("built site: %s", (_, check) => {
 
 test("built site has every page", () => {
   const paths = readDist(DIST).map((file) => file.path);
-  const expected = ["index.html", "que-hacer-hoy/index.html", "enlaces-oficiales/index.html"];
+  const expected = [
+    "index.html",
+    "novedades/index.html",
+    "que-hacer-hoy/index.html",
+    "enlaces-oficiales/index.html",
+  ];
   for (const path of [...expected, "cartas/index.html"]) {
     expect(paths).toContain(path);
   }
